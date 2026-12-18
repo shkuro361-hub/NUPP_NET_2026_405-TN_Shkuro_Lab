@@ -1,0 +1,5 @@
+**/bin/
+**/obj/
+**/TestResults/
+students-lab2.json
+*.tmp

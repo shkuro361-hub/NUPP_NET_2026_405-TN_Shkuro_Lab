@@ -17,6 +17,16 @@ public class Enrollment : IEntity
         Status = status;
     }
 
+    // Без параметрів: незалежні тестові ідентифікатори.
+    public static Enrollment CreateNew() => CreateNew(Guid.NewGuid(), Guid.NewGuid());
+
+    // Для пов'язаної моделі передаємо ідентифікатори наявних об'єктів.
+    public static Enrollment CreateNew(Guid studentId, Guid courseId) =>
+        new(studentId, courseId, "Active")
+        {
+            EnrolledAt = DateTime.UtcNow.AddDays(-Random.Shared.Next(0, 366))
+        };
+
     public override string ToString() =>
         $"Запис на курс: студент {StudentId}, курс {CourseId}, статус: {Status}, дата UTC: {EnrolledAt:g}";
 }

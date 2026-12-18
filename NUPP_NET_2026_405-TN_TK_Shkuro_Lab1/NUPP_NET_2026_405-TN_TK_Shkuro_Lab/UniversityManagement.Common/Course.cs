@@ -2,6 +2,8 @@ namespace UniversityManagement.Common;
 
 public class Course : IEntity
 {
+    private static int _nextNumber;
+
     public Guid Id { get; set; }
     public string Title { get; set; }
     public string CourseCode { get; set; }
@@ -15,6 +17,16 @@ public class Course : IEntity
         CourseCode = courseCode;
         Credits = credits;
         InstructorName = instructorName;
+    }
+
+    public static Course CreateNew() => CreateNew(Teacher.CreateNew().FullName);
+
+    public static Course CreateNew(string instructorName)
+    {
+        int number = Interlocked.Increment(ref _nextNumber);
+        string[] titles = { "Програмування", "Бази даних", "Комп'ютерні мережі" };
+        return new Course(titles[Random.Shared.Next(titles.Length)], $"CS-{number:D4}",
+            Random.Shared.Next(1, 11), instructorName);
     }
 
     // Статичний метод для перевірки коректності кількості кредитів
