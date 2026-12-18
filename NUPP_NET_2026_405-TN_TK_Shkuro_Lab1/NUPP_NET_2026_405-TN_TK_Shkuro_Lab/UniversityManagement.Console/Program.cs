@@ -1,60 +1,73 @@
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
 using UniversityManagement.Common;
+using UniversityManagement.ConsoleApp;
 
-Console.OutputEncoding = System.Text.Encoding.UTF8;
-Console.WriteLine("=== UniversityManagement: демонстрація лабораторної роботи №1 ===");
+Console.OutputEncoding = Encoding.UTF8;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+Console.WriteLine("=== UniversityManagement | Лабораторна робота №2 ===");
 
-// Підписка на делегат/подію
-Student.StudentCreated += student => Console.WriteLine($"[Подія] Створено студента: {student.FullName}");
+const int count = 1000;
+var path = args.Length > 0 ? args[0] : "students-lab2.json";
+ICrudServiceAsync<Student> students = new CrudServiceAsync<Student>(path);
 
-var students = new CrudService<Student>();
-var student1 = new Student("Олена Коваль", "olena.koval@example.com", 40501, "Комп'ютерні науки", 91.5);
-var student2 = new Student("Андрій Мельник", "andrii.melnyk@example.com", 40502, "Інженерія ПЗ", 74.0);
-var student3 = new Student("Марія Бондар", "maria.bondar@example.com", 40503, "Комп'ютерні науки", 54.0);
+// Parallel.For запускає незалежні ітерації, WhenAll чекає всі CRUD-операції.
+var operations = new Task<bool>[count];
+Parallel.For(0, count, i =>
+{
+    operations[i] = students.CreateAsync(Student.CreateNew());
+});
+var created = await Task.WhenAll(operations);
+Console.WriteLine($"[CREATE] Створено паралельно: {created.Count(ok => ok)}/{count}");
+Console.WriteLine($"[Interlocked] Лічильник Student.CreatedCount: {Student.CreatedCount}");
 
-// CREATE
-students.Create(student1);
-students.Create(student2);
-students.Create(student3);
-Console.WriteLine("\n[CREATE] Додано трьох студентів.");
+var all = (await students.ReadAllAsync()).ToArray();
+if (all.Length != count || created.Any(ok => !ok))
+    throw new InvalidOperationException("Не всі студенти створені.");
 
-// READ
-var found = students.Read(student1.Id);
-Console.WriteLine($"\n[READ] Пошук за ID: {found?.GetDetails() ?? "не знайдено"}");
+Console.WriteLine($"[LINQ] Середній бал: мін. {all.Min(x => x.AverageGrade):F1}; макс. {all.Max(x => x.AverageGrade):F1}; середнє {all.Average(x => x.AverageGrade):F2}");
+Console.WriteLine($"[LINQ] Номер студента: мін. {all.Min(x => x.StudentNumber)}; макс. {all.Max(x => x.StudentNumber)}; середнє {all.Average(x => x.StudentNumber):F2}");
+Console.WriteLine($"[LINQ] Прохідний бал (>=60): {all.CountPassingStudents()}");
 
-// READ ALL
-Console.WriteLine("\n[READ ALL] Усі студенти:");
-foreach (var student in students.ReadAll())
-    Console.WriteLine($" - {student.GetDetails()}");
+var first = all[0];
+var found = await students.ReadAsync(first.Id);
+Console.WriteLine($"[READ] Знайдено за ID: {found.StudentNumber}");
+Console.WriteLine($"[IEnumerable] Кількість записів через LINQ: {students.Count()}");
 
-// UPDATE
-student2.AverageGrade = 82.5;
-students.Update(student2);
-Console.WriteLine($"\n[UPDATE] Оновлений бал Андрія: {students.Read(student2.Id)?.GetDetails()}");
+// Окремий об'єкт для оновлення (без зміни спільного екземпляра).
+var updated = new Student(found.FullName, found.Email, found.StudentNumber,
+    found.Speciality, found.AverageGrade) { Id = found.Id, Speciality = "Приклад оновлення" };
+bool updateOk = await students.UpdateAsync(updated);
+Console.WriteLine($"[UPDATE] Оновлено: {updateOk}; спеціальність: {(await students.ReadAsync(found.Id)).Speciality}");
 
-// Метод розширення
-Console.WriteLine($"\n[EXTENSION] Студентів із прохідним балом: {students.ReadAll().CountPassingStudents()}");
+var temporary = Student.CreateNew();
+bool tempCreated = await students.CreateAsync(temporary);
+bool removed = await students.RemoveAsync(temporary);
+Console.WriteLine($"[REMOVE] Тимчасовий запис додано: {tempCreated}; видалено: {removed}");
 
-// Інші класи моделі
-var teacher = new Teacher("Ігор Петренко", "ihor.petrenko@example.com", "Комп'ютерні науки", "Доцент", 12);
-var course = new Course("Об'єктно-орієнтоване програмування", "CS-201", 5, teacher.FullName);
-var enrollment = new Enrollment(student1.Id, course.Id);
-Console.WriteLine($"\n[МОДЕЛЬ] {teacher.GetDetails()}");
-Console.WriteLine($"[МОДЕЛЬ] Курс: {course}");
-Console.WriteLine($"[МОДЕЛЬ] {enrollment}");
-Console.WriteLine($"[STATIC] Створено екземплярів Student: {Student.CreatedCount}");
-Console.WriteLine($"[STATIC] 75 балів — прохідний результат? {Student.IsPassingGrade(75)}");
+var page = (await students.ReadAllAsync(2, 10)).ToArray();
+Console.WriteLine($"[PAGINATION] Сторінка 2, розмір 10: {page.Length} записів");
+Console.WriteLine($"[PAGINATION] Номери: {string.Join(", ", page.Select(x => x.StudentNumber))}");
 
-// SAVE + LOAD (додаткове завдання)
-string dataPath = Path.Combine(AppContext.BaseDirectory, "students.json");
-students.Save(dataPath);
-Console.WriteLine($"\n[SAVE] Дані збережено у файл: {dataPath}");
+var teacher = Teacher.CreateNew();
+var course = Course.CreateNew(teacher.FullName);
+var enrollment = Enrollment.CreateNew(first.Id, course.Id);
+Console.WriteLine($"[CreateNew] Викладач: {teacher.FullName}; досвід: {teacher.YearsOfExperience} р.");
+Console.WriteLine($"[CreateNew] Курс: {course.CourseCode}; кредити: {course.Credits}");
+Console.WriteLine($"[CreateNew] Запис на курс: {enrollment.Status}; зв'язки коректні: {enrollment.StudentId == first.Id && enrollment.CourseId == course.Id}");
 
-var loadedStudents = new CrudService<Student>();
-loadedStudents.Load(dataPath);
-Console.WriteLine($"[LOAD] Завантажено студентів: {loadedStudents.ReadAll().Count()}");
+await SynchronizationDemo.RunAsync();
+var saves = await Task.WhenAll(students.SaveAsync(), students.SaveAsync());
+if (saves.Any(ok => !ok))
+    throw new IOException("Не вдалося зберегти JSON.");
+Console.WriteLine($"[SAVE] Два одночасні запити: {saves.Count(ok => ok)}/2 успішно");
+Console.WriteLine($"[SAVE] Файл: {Path.GetFileName(path)}");
 
-// REMOVE
-students.Remove(student3);
-Console.WriteLine($"\n[REMOVE] Після видалення студентів залишилося: {students.ReadAll().Count()}");
-
-Console.WriteLine("\n=== Демонстрацію завершено ===");
+await using var stream = File.OpenRead(path);
+var restored = await JsonSerializer.DeserializeAsync<List<Student>>(stream);
+bool idsMatch = restored is not null && restored.Count == count
+    && restored.Select(s => s.Id).ToHashSet().SetEquals(students.Select(s => s.Id));
+Console.WriteLine($"[JSON] Відновлено: {restored?.Count ?? 0}; ідентифікатори збігаються: {idsMatch}");
+if (!idsMatch) throw new InvalidDataException("Помилка перевірки JSON.");
+Console.WriteLine("=== Демонстрацію завершено ===");
