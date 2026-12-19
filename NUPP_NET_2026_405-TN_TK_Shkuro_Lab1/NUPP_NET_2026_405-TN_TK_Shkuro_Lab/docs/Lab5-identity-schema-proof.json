@@ -1,0 +1,35 @@
+{
+  "migrations": [
+    "20261218122818_InitialUniversity",
+    "20261219181845_AddIdentity"
+  ],
+  "tables": [
+    "AspNetRoleClaims",
+    "AspNetRoles",
+    "AspNetUserClaims",
+    "AspNetUserLogins",
+    "AspNetUserRoles",
+    "AspNetUserTokens",
+    "AspNetUsers"
+  ],
+  "roles": [
+    "Administrator",
+    "Student",
+    "Teacher"
+  ],
+  "accounts_by_role": [
+    {
+      "role": "Administrator",
+      "count": 1
+    },
+    {
+      "role": "Student",
+      "count": 1
+    },
+    {
+      "role": "Teacher",
+      "count": 1
+    }
+  ],
+  "password_hashes_present": 3
+}

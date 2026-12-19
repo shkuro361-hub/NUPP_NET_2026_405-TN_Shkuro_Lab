@@ -2,7 +2,7 @@
 @{ ViewData["Title"] = "Огляд"; }
 <section class="hero">
     <div><p class="eyebrow">Університетська система</p><h1>Огляд навчальних даних</h1><p>Керуйте студентами та переглядайте викладачів, курси й реєстрації.</p></div>
-    <a class="button primary" asp-controller="Students" asp-action="Create">+ Додати студента</a>
+    @if (User.IsInRole("Administrator")) { <a class="button primary" asp-controller="Students" asp-action="Create">+ Додати студента</a> }
 </section>
 <section class="stats" aria-label="Кількість записів">
     <a class="stat" asp-controller="Students" asp-action="Index"><span>Студенти</span><strong>@Model.Students</strong><small>Переглянути список →</small></a>

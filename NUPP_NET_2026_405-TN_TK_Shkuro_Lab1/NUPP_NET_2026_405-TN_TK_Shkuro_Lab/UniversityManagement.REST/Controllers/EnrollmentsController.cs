@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using UniversityManagement.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using UniversityManagement.Common;
 using UniversityManagement.REST.Models;
@@ -5,6 +7,7 @@ using UniversityManagement.REST.Models;
 namespace UniversityManagement.REST.Controllers;
 
 [ApiController]
+[Authorize(Roles = UniversityRoles.Staff)]
 [Route("api/enrollments")]
 public sealed class EnrollmentsController(ICrudServiceAsync<Enrollment> service,
     ICrudServiceAsync<Student> students, ICrudServiceAsync<Course> courses)
