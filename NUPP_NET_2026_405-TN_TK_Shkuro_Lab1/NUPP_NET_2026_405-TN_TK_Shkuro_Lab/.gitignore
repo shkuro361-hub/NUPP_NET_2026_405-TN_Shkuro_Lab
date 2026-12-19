@@ -3,3 +3,11 @@
 **/TestResults/
 students-lab2.json
 *.tmp
+*.db-shm
+*.db-wal
+*.db-journal
+*-log.db
+nosql-lab3-export.json
+inspection/
+test-sqlite.db
+test-nosql.db
