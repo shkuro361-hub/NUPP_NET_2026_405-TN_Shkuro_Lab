@@ -1,0 +1,5 @@
+@model UniversityManagement.Common.Student
+@{ ViewData["Title"] = "Видалити студента"; }
+<section class="hero"><div><a class="text-link" asp-action="Index">← До студентів</a><h1>Видалити студента?</h1></div></section>
+<section class="panel form-panel"><h2>@Model.FullName</h2><p>Номер @Model.StudentNumber · @Model.Speciality</p><p class="warning">Буде також видалено профіль і записи цього студента на курси. Цю дію неможливо скасувати.</p>
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id"><div class="form-actions"><button class="button danger" type="submit">Підтвердити видалення</button><a class="button" asp-action="Index">Скасувати</a></div></form></section>

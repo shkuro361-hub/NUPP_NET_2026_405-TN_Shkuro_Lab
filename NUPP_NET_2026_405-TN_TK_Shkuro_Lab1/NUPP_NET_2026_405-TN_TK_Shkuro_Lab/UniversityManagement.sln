@@ -12,6 +12,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversityManagement.Infras
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversityManagement.Nosql", "UniversityManagement.Nosql\UniversityManagement.Nosql.csproj", "{BF26EA5E-1168-48B3-90C0-4D987B3B6C88}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversityManagement.REST", "UniversityManagement.REST\UniversityManagement.REST.csproj", "{39602F04-A417-46F2-A2FB-6C2EC44AA765}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversityManagement.MVC", "UniversityManagement.MVC\UniversityManagement.MVC.csproj", "{C44BAF79-B2BA-4579-A4F4-02FAFB053BFF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -38,5 +42,13 @@ Global
 		{BF26EA5E-1168-48B3-90C0-4D987B3B6C88}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BF26EA5E-1168-48B3-90C0-4D987B3B6C88}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BF26EA5E-1168-48B3-90C0-4D987B3B6C88}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39602F04-A417-46F2-A2FB-6C2EC44AA765}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39602F04-A417-46F2-A2FB-6C2EC44AA765}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39602F04-A417-46F2-A2FB-6C2EC44AA765}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39602F04-A417-46F2-A2FB-6C2EC44AA765}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C44BAF79-B2BA-4579-A4F4-02FAFB053BFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C44BAF79-B2BA-4579-A4F4-02FAFB053BFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C44BAF79-B2BA-4579-A4F4-02FAFB053BFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C44BAF79-B2BA-4579-A4F4-02FAFB053BFF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

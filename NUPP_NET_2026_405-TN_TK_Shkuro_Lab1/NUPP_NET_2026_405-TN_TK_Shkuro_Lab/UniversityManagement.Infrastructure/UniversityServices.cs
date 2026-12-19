@@ -12,10 +12,19 @@ public sealed class UniversityServices
     public ICrudServiceAsync<Course> Courses { get; }
     public ICrudServiceAsync<Enrollment> Enrollments { get; }
 
+    // Конструктор для консольного застосунку ЛР3.
     public UniversityServices(UniversityManagementContext context)
+        : this(context, new EfRepository<StudentModel>(context),
+            new EfRepository<TeacherModel>(context), new EfRepository<CourseModel>(context),
+            new EfRepository<EnrollmentModel>(context)) { }
+
+    // ASP.NET Core надає контекст і репозиторії через DI.
+    public UniversityServices(UniversityManagementContext context,
+        IDatabaseRepository<StudentModel> students, IDatabaseRepository<TeacherModel> teachers,
+        IDatabaseRepository<CourseModel> courses, IDatabaseRepository<EnrollmentModel> enrollments)
     {
         Students = new DatabaseCrudServiceAsync<Student, StudentModel>(context,
-            new EfRepository<StudentModel>(context),
+            students,
             x => Task.FromResult(new StudentModel
             {
                 DomainId = x.Id, FullName = x.FullName, Email = x.Email,
@@ -26,7 +35,7 @@ public sealed class UniversityServices
                 { Id = m.DomainId });
 
         Teachers = new DatabaseCrudServiceAsync<Teacher, TeacherModel>(context,
-            new EfRepository<TeacherModel>(context),
+            teachers,
             x => Task.FromResult(new TeacherModel
             {
                 DomainId = x.Id, FullName = x.FullName, Email = x.Email,
@@ -37,13 +46,15 @@ public sealed class UniversityServices
                 { Id = m.DomainId });
 
         Courses = new DatabaseCrudServiceAsync<Course, CourseModel>(context,
-            new EfRepository<CourseModel>(context),
+            courses,
             async x =>
             {
-                // Доменна модель Course містить ім'я викладача; у БД зберігаємо FK.
-                var matches = await context.Teachers.AsNoTracking()
-                    .Where(t => t.FullName == x.InstructorName).Take(2).ToListAsync()
-                    .ConfigureAwait(false);
+                // Веб-клієнт передає GUID; старий консольний клієнт — ім’я.
+                var query = context.Teachers.AsNoTracking();
+                var matches = await (x.InstructorId.HasValue
+                    ? query.Where(t => t.DomainId == x.InstructorId.Value)
+                    : query.Where(t => t.FullName == x.InstructorName))
+                    .Take(2).ToListAsync().ConfigureAwait(false);
                 if (matches.Count != 1)
                     throw new KeyNotFoundException("Викладача не знайдено або ім'я неоднозначне.");
                 var teacher = matches[0];
@@ -53,10 +64,11 @@ public sealed class UniversityServices
                     Credits = x.Credits, TeacherId = teacher.Id
                 };
             },
-            m => new Course(m.Title, m.CourseCode, m.Credits, m.Teacher.FullName) { Id = m.DomainId });
+            m => new Course(m.Title, m.CourseCode, m.Credits, m.Teacher.FullName)
+                { Id = m.DomainId, InstructorId = m.Teacher.DomainId });
 
         Enrollments = new DatabaseCrudServiceAsync<Enrollment, EnrollmentModel>(context,
-            new EfRepository<EnrollmentModel>(context),
+            enrollments,
             async x =>
             {
                 var student = await context.Students.AsNoTracking()

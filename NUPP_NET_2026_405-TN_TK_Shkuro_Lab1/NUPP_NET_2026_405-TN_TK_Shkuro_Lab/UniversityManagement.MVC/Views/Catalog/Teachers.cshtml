@@ -1,0 +1,6 @@
+@model IReadOnlyList<UniversityManagement.Infrastructure.Models.TeacherModel>
+@{ ViewData["Title"] = "Викладачі"; }
+<section class="hero"><div><p class="eyebrow">Кадровий склад</p><h1>Викладачі</h1><p>Кафедри, академічні звання й досвід.</p></div></section>
+<section class="panel"><div class="panel-header"><h2>Список викладачів <span class="count">@Model.Count</span></h2></div><div class="table-scroll"><table><thead><tr><th>Викладач</th><th>Кафедра</th><th>Звання</th><th>Досвід, років</th></tr></thead><tbody>
+@foreach (var t in Model) { <tr><td><strong>@t.FullName</strong><small>@t.Email</small></td><td>@t.Department</td><td>@t.AcademicTitle</td><td>@t.YearsOfExperience</td></tr> }
+</tbody></table></div>@if (Model.Count == 0) { <p class="empty">Немає викладачів.</p> }</section>

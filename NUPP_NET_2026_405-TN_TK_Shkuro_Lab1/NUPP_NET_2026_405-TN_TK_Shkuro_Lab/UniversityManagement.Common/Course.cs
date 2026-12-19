@@ -9,6 +9,8 @@ public class Course : IEntity
     public string CourseCode { get; set; }
     public int Credits { get; set; }
     public string InstructorName { get; set; }
+    // GUID викладача для веб-інтерфейсу; старі клієнти можуть передати лише ім’я.
+    public Guid? InstructorId { get; set; }
 
     public Course(string title, string courseCode, int credits, string instructorName)
     {

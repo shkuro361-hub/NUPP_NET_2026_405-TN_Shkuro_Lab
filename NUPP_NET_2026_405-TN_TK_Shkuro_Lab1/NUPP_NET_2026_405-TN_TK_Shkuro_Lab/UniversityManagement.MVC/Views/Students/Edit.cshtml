@@ -1,0 +1,4 @@
+@model StudentForm
+@{ ViewData["Title"] = "Змінити студента"; }
+<section class="hero"><div><a class="text-link" asp-action="Index">← До студентів</a><h1>Змінити дані студента</h1><p>Оновіть потрібні поля.</p></div></section>
+<section class="panel form-panel"><form method="post" asp-action="Edit" asp-route-id="@ViewBag.Id"><partial name="_Form" model="Model" /></form></section>

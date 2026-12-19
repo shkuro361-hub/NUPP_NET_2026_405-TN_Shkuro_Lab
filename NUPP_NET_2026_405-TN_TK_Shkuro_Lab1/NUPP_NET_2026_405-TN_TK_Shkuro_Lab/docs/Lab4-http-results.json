@@ -1,0 +1,1008 @@
+{
+  "timestamp": "2026-12-19T17:40:58.561760+00:00",
+  "api": "http://127.0.0.1:5084",
+  "mvc": "http://127.0.0.1:5085",
+  "results": [
+    {
+      "name": "Swagger OpenAPI",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/swagger/v1/swagger.json",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 75.0,
+      "request": null,
+      "location": null,
+      "response": {
+        "openapi": "3.0.1",
+        "info": {
+          "title": "UniversityManagement REST API",
+          "description": "CRUD API: студенти, викладачі, курси та записи на курси.",
+          "version": "v1"
+        },
+        "paths": {
+          "/api/courses": [
+            "get",
+            "post"
+          ],
+          "/api/courses/{id}": [
+            "get",
+            "put",
+            "delete"
+          ],
+          "/api/enrollments": [
+            "get",
+            "post"
+          ],
+          "/api/enrollments/{id}": [
+            "get",
+            "put",
+            "delete"
+          ],
+          "/api/students": [
+            "get",
+            "post"
+          ],
+          "/api/students/{id}": [
+            "get",
+            "put",
+            "delete"
+          ],
+          "/api/teachers": [
+            "get",
+            "post"
+          ],
+          "/api/teachers/{id}": [
+            "get",
+            "put",
+            "delete"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Swagger UI",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/swagger/index.html",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 44.6,
+      "request": null,
+      "location": null,
+      "response": "HTML сторінки Swagger UI отримано."
+    },
+    {
+      "name": "GET all students",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 229.0,
+      "request": null,
+      "location": null,
+      "response": {
+        "count": 3,
+        "first": {
+          "id": "00000000-0000-4000-8000-000000000201",
+          "fullName": "Олена Коваль",
+          "email": "student1@example.com",
+          "studentNumber": 40501,
+          "speciality": "Комп'ютерні науки",
+          "averageGrade": 95.5
+        }
+      }
+    },
+    {
+      "name": "GET all teachers",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/teachers",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 87.2,
+      "request": null,
+      "location": null,
+      "response": {
+        "count": 2,
+        "first": {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "fullName": "Ірина Коваленко",
+          "email": "teacher1@example.com",
+          "department": "Комп'ютерні науки",
+          "academicTitle": "Доцент",
+          "yearsOfExperience": 12
+        }
+      }
+    },
+    {
+      "name": "GET all courses",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/courses",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 67.0,
+      "request": null,
+      "location": null,
+      "response": {
+        "count": 3,
+        "first": {
+          "id": "00000000-0000-4000-8000-000000000301",
+          "title": "Бази даних",
+          "courseCode": "CS-301",
+          "credits": 5,
+          "teacherId": "00000000-0000-4000-8000-000000000101",
+          "instructorName": "Ірина Коваленко"
+        }
+      }
+    },
+    {
+      "name": "GET all enrollments",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/enrollments",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 25.9,
+      "request": null,
+      "location": null,
+      "response": {
+        "count": 5,
+        "first": {
+          "id": "00000000-0000-4000-8000-000000000401",
+          "studentId": "00000000-0000-4000-8000-000000000201",
+          "courseId": "00000000-0000-4000-8000-000000000301",
+          "enrolledAt": "2026-09-01T00:00:00",
+          "status": "Active"
+        }
+      }
+    },
+    {
+      "name": "Пагінація",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students?page=1&amount=2",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 23.1,
+      "request": null,
+      "location": null,
+      "response": [
+        {
+          "id": "00000000-0000-4000-8000-000000000201",
+          "fullName": "Олена Коваль",
+          "email": "student1@example.com",
+          "studentNumber": 40501,
+          "speciality": "Комп'ютерні науки",
+          "averageGrade": 95.5
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000202",
+          "fullName": "Андрій Петренко",
+          "email": "student2@example.com",
+          "studentNumber": 40502,
+          "speciality": "Комп'ютерні науки",
+          "averageGrade": 78
+        }
+      ]
+    },
+    {
+      "name": "Невірна пагінація",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students?page=0&amount=2",
+      "expected": 400,
+      "status": 400,
+      "ok": true,
+      "elapsed_ms": 22.4,
+      "request": null,
+      "location": null,
+      "response": {
+        "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+        "title": "One or more validation errors occurred.",
+        "status": 400,
+        "errors": {
+          "page": [
+            "The field page must be between 1 and 2147483647."
+          ]
+        },
+        "traceId": "00-f525aa1cda7c122b1937ec520252fb72-598f41a7efa1627f-00"
+      }
+    },
+    {
+      "name": "Неіснуючий студент",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 40.1,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa не знайдено."
+      }
+    },
+    {
+      "name": "Teacher POST",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/teachers",
+      "expected": 201,
+      "status": 201,
+      "ok": true,
+      "elapsed_ms": 198.3,
+      "request": {
+        "fullName": "Тестовий викладач 3ea43c4",
+        "email": "teacher-3ea43c4@example.com",
+        "department": "Комп'ютерні науки",
+        "academicTitle": "Доцент",
+        "yearsOfExperience": 10
+      },
+      "location": "http://127.0.0.1:5084/api/teachers/dd4a0406-d696-4f4a-a540-88e6921c544c",
+      "response": {
+        "id": "dd4a0406-d696-4f4a-a540-88e6921c544c",
+        "fullName": "Тестовий викладач 3ea43c4",
+        "email": "teacher-3ea43c4@example.com",
+        "department": "Комп'ютерні науки",
+        "academicTitle": "Доцент",
+        "yearsOfExperience": 9
+      }
+    },
+    {
+      "name": "Teacher GET",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/teachers/dd4a0406-d696-4f4a-a540-88e6921c544c",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 7.3,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "dd4a0406-d696-4f4a-a540-88e6921c544c",
+        "fullName": "Тестовий викладач 3ea43c4",
+        "email": "teacher-3ea43c4@example.com",
+        "department": "Комп'ютерні науки",
+        "academicTitle": "Доцент",
+        "yearsOfExperience": 9
+      }
+    },
+    {
+      "name": "Teacher PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5084/api/teachers/dd4a0406-d696-4f4a-a540-88e6921c544c",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 30.7,
+      "request": {
+        "fullName": "Тестовий викладач 3ea43c4",
+        "email": "teacher-3ea43c4@example.com",
+        "department": "Комп'ютерні науки",
+        "academicTitle": "Доцент",
+        "yearsOfExperience": 10
+      },
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "Teacher GET updated",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/teachers/dd4a0406-d696-4f4a-a540-88e6921c544c",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 2.9,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "dd4a0406-d696-4f4a-a540-88e6921c544c",
+        "fullName": "Тестовий викладач 3ea43c4",
+        "email": "teacher-3ea43c4@example.com",
+        "department": "Комп'ютерні науки",
+        "academicTitle": "Доцент",
+        "yearsOfExperience": 10
+      }
+    },
+    {
+      "name": "Student POST",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/students",
+      "expected": 201,
+      "status": 201,
+      "ok": true,
+      "elapsed_ms": 63.6,
+      "request": {
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 95.5
+      },
+      "location": "http://127.0.0.1:5084/api/students/f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+      "response": {
+        "id": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 87.5
+      }
+    },
+    {
+      "name": "Student GET",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students/f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 2.9,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 87.5
+      }
+    },
+    {
+      "name": "Student duplicate",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/students",
+      "expected": 409,
+      "status": 409,
+      "ok": true,
+      "elapsed_ms": 24.8,
+      "request": {
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 95.5
+      },
+      "location": null,
+      "response": {
+        "title": "Конфлікт даних",
+        "status": 409,
+        "detail": "Запис дублює наявний або порушує обмеження бази даних."
+      }
+    },
+    {
+      "name": "Student invalid grade",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/students",
+      "expected": 400,
+      "status": 400,
+      "ok": true,
+      "elapsed_ms": 2.5,
+      "request": {
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 101
+      },
+      "location": null,
+      "response": {
+        "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+        "title": "One or more validation errors occurred.",
+        "status": 400,
+        "errors": {
+          "AverageGrade": [
+            "The field AverageGrade must be between 0 and 100."
+          ]
+        },
+        "traceId": "00-0c3653c61d7e2dd489a2444271a76cc4-3ac2f56fe35324ac-00"
+      }
+    },
+    {
+      "name": "Student missing PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5084/api/students/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 7.8,
+      "request": {
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 95.5
+      },
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa не знайдено."
+      }
+    },
+    {
+      "name": "Student PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5084/api/students/f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 12.4,
+      "request": {
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 95.5
+      },
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "Student GET updated",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students/f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 3.3,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "fullName": "Тестовий студент 3ea43c4",
+        "email": "student-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Комп'ютерні науки",
+        "averageGrade": 95.5
+      }
+    },
+    {
+      "name": "Course invalid teacher",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/courses",
+      "expected": 400,
+      "status": 400,
+      "ok": true,
+      "elapsed_ms": 12.5,
+      "request": {
+        "title": "ASP.NET Core 3ea43c4",
+        "courseCode": "WEB-3ea43c4",
+        "credits": 5,
+        "teacherId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+      },
+      "location": null,
+      "response": {
+        "title": "Некоректний запит",
+        "status": 400,
+        "detail": "Вказаного викладача не існує."
+      }
+    },
+    {
+      "name": "Course POST",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/courses",
+      "expected": 201,
+      "status": 201,
+      "ok": true,
+      "elapsed_ms": 35.9,
+      "request": {
+        "title": "ASP.NET Core 3ea43c4",
+        "courseCode": "WEB-3ea43c4",
+        "credits": 6,
+        "teacherId": "dd4a0406-d696-4f4a-a540-88e6921c544c"
+      },
+      "location": "http://127.0.0.1:5084/api/courses/19c86ac8-301e-4043-96d8-439a29b8be16",
+      "response": {
+        "id": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "title": "ASP.NET Core 3ea43c4",
+        "courseCode": "WEB-3ea43c4",
+        "credits": 5,
+        "teacherId": "dd4a0406-d696-4f4a-a540-88e6921c544c",
+        "instructorName": "Тестовий викладач 3ea43c4"
+      }
+    },
+    {
+      "name": "Course GET",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/courses/19c86ac8-301e-4043-96d8-439a29b8be16",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 6.7,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "title": "ASP.NET Core 3ea43c4",
+        "courseCode": "WEB-3ea43c4",
+        "credits": 5,
+        "teacherId": "dd4a0406-d696-4f4a-a540-88e6921c544c",
+        "instructorName": "Тестовий викладач 3ea43c4"
+      }
+    },
+    {
+      "name": "Course PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5084/api/courses/19c86ac8-301e-4043-96d8-439a29b8be16",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 15.4,
+      "request": {
+        "title": "ASP.NET Core 3ea43c4",
+        "courseCode": "WEB-3ea43c4",
+        "credits": 6,
+        "teacherId": "dd4a0406-d696-4f4a-a540-88e6921c544c"
+      },
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "Course GET updated",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/courses/19c86ac8-301e-4043-96d8-439a29b8be16",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 3.1,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "title": "ASP.NET Core 3ea43c4",
+        "courseCode": "WEB-3ea43c4",
+        "credits": 6,
+        "teacherId": "dd4a0406-d696-4f4a-a540-88e6921c544c",
+        "instructorName": "Тестовий викладач 3ea43c4"
+      }
+    },
+    {
+      "name": "Teacher delete restricted",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5084/api/teachers/dd4a0406-d696-4f4a-a540-88e6921c544c",
+      "expected": 409,
+      "status": 409,
+      "ok": true,
+      "elapsed_ms": 22.3,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Конфлікт даних",
+        "status": 409,
+        "detail": "Запис використовується іншими сутностями."
+      }
+    },
+    {
+      "name": "Enrollment invalid student",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/enrollments",
+      "expected": 400,
+      "status": 400,
+      "ok": true,
+      "elapsed_ms": 10.0,
+      "request": {
+        "studentId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "courseId": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "status": "Active"
+      },
+      "location": null,
+      "response": {
+        "title": "Некоректний запит",
+        "status": 400,
+        "detail": "Вказаного студента не існує."
+      }
+    },
+    {
+      "name": "Enrollment POST",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/enrollments",
+      "expected": 201,
+      "status": 201,
+      "ok": true,
+      "elapsed_ms": 43.8,
+      "request": {
+        "studentId": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "courseId": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "status": "Completed"
+      },
+      "location": "http://127.0.0.1:5084/api/enrollments/637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+      "response": {
+        "id": "637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+        "studentId": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "courseId": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "enrolledAt": "2026-12-19T17:40:57.7158957",
+        "status": "Active"
+      }
+    },
+    {
+      "name": "Enrollment GET",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/enrollments/637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 7.1,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+        "studentId": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "courseId": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "enrolledAt": "2026-12-19T17:40:57.7158957",
+        "status": "Active"
+      }
+    },
+    {
+      "name": "Enrollment duplicate",
+      "method": "POST",
+      "url": "http://127.0.0.1:5084/api/enrollments",
+      "expected": 409,
+      "status": 409,
+      "ok": true,
+      "elapsed_ms": 15.9,
+      "request": {
+        "studentId": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "courseId": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "status": "Completed"
+      },
+      "location": null,
+      "response": {
+        "title": "Конфлікт даних",
+        "status": 409,
+        "detail": "Запис дублює наявний або порушує обмеження бази даних."
+      }
+    },
+    {
+      "name": "Enrollment PUT",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5084/api/enrollments/637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 21.9,
+      "request": {
+        "studentId": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "courseId": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "status": "Completed"
+      },
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "Enrollment GET updated",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/enrollments/637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 3.3,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+        "studentId": "f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+        "courseId": "19c86ac8-301e-4043-96d8-439a29b8be16",
+        "enrolledAt": "2026-12-19T17:40:57.7158957",
+        "status": "Completed"
+      }
+    },
+    {
+      "name": "enrollments DELETE",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5084/api/enrollments/637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 14.4,
+      "request": null,
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "enrollments GET deleted",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/enrollments/637e3f08-69b1-494f-8fbe-2c23ca3f6c45",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 3.9,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис 637e3f08-69b1-494f-8fbe-2c23ca3f6c45 не знайдено."
+      }
+    },
+    {
+      "name": "courses DELETE",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5084/api/courses/19c86ac8-301e-4043-96d8-439a29b8be16",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 13.1,
+      "request": null,
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "courses GET deleted",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/courses/19c86ac8-301e-4043-96d8-439a29b8be16",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 3.2,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис 19c86ac8-301e-4043-96d8-439a29b8be16 не знайдено."
+      }
+    },
+    {
+      "name": "students DELETE",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5084/api/students/f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 9.9,
+      "request": null,
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "students GET deleted",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students/f6334d37-796a-435c-ac9f-c6ea9febdc3d",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 2.5,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис f6334d37-796a-435c-ac9f-c6ea9febdc3d не знайдено."
+      }
+    },
+    {
+      "name": "teachers DELETE",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5084/api/teachers/dd4a0406-d696-4f4a-a540-88e6921c544c",
+      "expected": 204,
+      "status": 204,
+      "ok": true,
+      "elapsed_ms": 4.3,
+      "request": null,
+      "location": null,
+      "response": null
+    },
+    {
+      "name": "teachers GET deleted",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/teachers/dd4a0406-d696-4f4a-a540-88e6921c544c",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 2.3,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис dd4a0406-d696-4f4a-a540-88e6921c544c не знайдено."
+      }
+    },
+    {
+      "name": "Student missing DELETE",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5084/api/students/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 3.3,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa не знайдено."
+      }
+    },
+    {
+      "name": "MVC /",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 54.9,
+      "request": null,
+      "location": null,
+      "response": "HTML містить: Огляд навчальних даних"
+    },
+    {
+      "name": "MVC /Students",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/Students",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 108.1,
+      "request": null,
+      "location": null,
+      "response": "HTML містить: Список студентів"
+    },
+    {
+      "name": "MVC /Catalog/Teachers",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/Catalog/Teachers",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 16.3,
+      "request": null,
+      "location": null,
+      "response": "HTML містить: Список викладачів"
+    },
+    {
+      "name": "MVC /Catalog/Courses",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/Catalog/Courses",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 35.1,
+      "request": null,
+      "location": null,
+      "response": "HTML містить: Список курсів"
+    },
+    {
+      "name": "MVC /Catalog/Enrollments",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/Catalog/Enrollments",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 47.6,
+      "request": null,
+      "location": null,
+      "response": "HTML містить: Реєстрації"
+    },
+    {
+      "name": "MVC create form",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/Students/Create",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 47.3,
+      "request": null,
+      "location": null,
+      "response": "HTML форми з anti-forgery token"
+    },
+    {
+      "name": "MVC create",
+      "method": "POST",
+      "url": "http://127.0.0.1:5085/Students/Create",
+      "expected": 302,
+      "status": 302,
+      "ok": true,
+      "elapsed_ms": 257.4,
+      "request": null,
+      "location": "/Students",
+      "response": null
+    },
+    {
+      "name": "MVC save verified via API",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 3.7,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "51a14aad-db31-40bd-ac26-922bc052349f",
+        "fullName": "MVC студент 3ea43c4",
+        "email": "mvc-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Інженерія ПЗ",
+        "averageGrade": 91
+      }
+    },
+    {
+      "name": "MVC edit form",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/Students/Edit/51a14aad-db31-40bd-ac26-922bc052349f",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 21.8,
+      "request": null,
+      "location": null,
+      "response": "HTML форми редагування"
+    },
+    {
+      "name": "MVC edit",
+      "method": "POST",
+      "url": "http://127.0.0.1:5085/Students/Edit/51a14aad-db31-40bd-ac26-922bc052349f",
+      "expected": 302,
+      "status": 302,
+      "ok": true,
+      "elapsed_ms": 45.7,
+      "request": null,
+      "location": "/Students",
+      "response": null
+    },
+    {
+      "name": "MVC update verified via API",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students/51a14aad-db31-40bd-ac26-922bc052349f",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 4.1,
+      "request": null,
+      "location": null,
+      "response": {
+        "id": "51a14aad-db31-40bd-ac26-922bc052349f",
+        "fullName": "MVC студент 3ea43c4",
+        "email": "mvc-3ea43c4@example.com",
+        "studentNumber": 184420,
+        "speciality": "Інженерія ПЗ",
+        "averageGrade": 94
+      }
+    },
+    {
+      "name": "MVC delete form",
+      "method": "GET",
+      "url": "http://127.0.0.1:5085/Students/Delete/51a14aad-db31-40bd-ac26-922bc052349f",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 15.9,
+      "request": null,
+      "location": null,
+      "response": "HTML підтвердження видалення"
+    },
+    {
+      "name": "MVC delete",
+      "method": "POST",
+      "url": "http://127.0.0.1:5085/Students/Delete/51a14aad-db31-40bd-ac26-922bc052349f",
+      "expected": 302,
+      "status": 302,
+      "ok": true,
+      "elapsed_ms": 22.2,
+      "request": null,
+      "location": "/Students",
+      "response": null
+    },
+    {
+      "name": "MVC delete verified via API",
+      "method": "GET",
+      "url": "http://127.0.0.1:5084/api/students/51a14aad-db31-40bd-ac26-922bc052349f",
+      "expected": 404,
+      "status": 404,
+      "ok": true,
+      "elapsed_ms": 4.9,
+      "request": null,
+      "location": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис 51a14aad-db31-40bd-ac26-922bc052349f не знайдено."
+      }
+    }
+  ]
+}

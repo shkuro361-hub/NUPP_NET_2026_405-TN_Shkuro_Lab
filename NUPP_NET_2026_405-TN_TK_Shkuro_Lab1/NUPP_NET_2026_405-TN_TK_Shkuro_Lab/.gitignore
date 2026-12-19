@@ -11,3 +11,5 @@ nosql-lab3-export.json
 inspection/
 test-sqlite.db
 test-nosql.db
+
+lab4-http-results.json

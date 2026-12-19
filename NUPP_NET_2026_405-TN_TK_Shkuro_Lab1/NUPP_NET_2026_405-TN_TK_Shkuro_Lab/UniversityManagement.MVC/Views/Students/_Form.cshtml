@@ -1,0 +1,10 @@
+@model StudentForm
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="fields">
+    <label asp-for="FullName"></label><input asp-for="FullName" /><span asp-validation-for="FullName" class="validation"></span>
+    <label asp-for="Email"></label><input asp-for="Email" type="email" /><span asp-validation-for="Email" class="validation"></span>
+    <label asp-for="StudentNumber"></label><input asp-for="StudentNumber" type="number" min="1" /><span asp-validation-for="StudentNumber" class="validation"></span>
+    <label asp-for="Speciality"></label><input asp-for="Speciality" /><span asp-validation-for="Speciality" class="validation"></span>
+    <label asp-for="AverageGrade"></label><input asp-for="AverageGrade" type="number" min="0" max="100" step="any" /><span asp-validation-for="AverageGrade" class="validation"></span>
+</div>
+<div class="form-actions"><button type="submit" class="button primary">Зберегти</button><a class="button" asp-action="Index">Скасувати</a></div>
