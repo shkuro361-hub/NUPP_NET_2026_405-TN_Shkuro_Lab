@@ -1,0 +1,29 @@
+@host = http://localhost:5084
+@id = 00000000-0000-4000-8000-000000000201
+
+GET {{host}}/api/students?page=1&amount=2
+Accept: application/json
+
+###
+GET {{host}}/api/students/{{id}}
+
+###
+GET {{host}}/api/teachers
+
+###
+GET {{host}}/api/courses
+
+###
+GET {{host}}/api/enrollments
+
+###
+POST {{host}}/api/students
+Content-Type: application/json
+
+{
+  "fullName": "Тестовий студент",
+  "email": "test@example.com",
+  "studentNumber": 49999,
+  "speciality": "Комп'ютерні науки",
+  "averageGrade": 90
+}

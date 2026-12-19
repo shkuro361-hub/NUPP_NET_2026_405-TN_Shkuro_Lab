@@ -1,0 +1,14 @@
+@model IReadOnlyList<UniversityManagement.Infrastructure.Models.StudentModel>
+@{ ViewData["Title"] = "Студенти"; }
+<section class="hero"><div><p class="eyebrow">Реєстр</p><h1>Студенти</h1><p>Перегляд і керування студентами університету.</p></div><a class="button primary" asp-action="Create">+ Додати студента</a></section>
+<section class="panel">
+    <div class="panel-header search-header">
+        <h2>Список студентів <span class="count">@Model.Count</span></h2>
+        <form method="get" class="search"><label class="sr-only" for="search">Пошук</label><input id="search" name="search" value="@ViewBag.Search" placeholder="ПІБ або спеціальність" /><button class="button" type="submit">Знайти</button><a class="text-link" asp-action="Index">Скинути</a></form>
+    </div>
+    <div class="table-scroll"><table><thead><tr><th>Студент</th><th>Спеціальність</th><th>Група</th><th>Бал</th><th>Дії</th></tr></thead>
+    <tbody>@foreach(var s in Model) {
+        <tr><td><strong>@s.FullName</strong><small>№ @s.StudentNumber · @s.Email</small></td><td>@s.Speciality</td><td>@(s.Profile?.GroupName ?? "—")</td><td><span class="score">@s.AverageGrade.ToString("0.0")</span></td><td><div class="actions"><a class="text-link" asp-action="Edit" asp-route-id="@s.DomainId">Змінити</a><a class="danger-link" asp-action="Delete" asp-route-id="@s.DomainId">Видалити</a></div></td></tr>
+    }</tbody></table></div>
+    @if (Model.Count == 0) { <p class="empty">Студентів не знайдено.</p> }
+</section>

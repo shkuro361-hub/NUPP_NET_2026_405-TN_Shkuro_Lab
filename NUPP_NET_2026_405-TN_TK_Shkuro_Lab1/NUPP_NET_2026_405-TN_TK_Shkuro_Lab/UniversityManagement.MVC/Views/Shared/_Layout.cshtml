@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] | UniversityManagement</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">U</span><span>University<span class="brand-accent">Management</span></span></a>
+    <nav aria-label="Основна навігація">
+        <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Огляд</a>
+        <a class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Students" ? "active" : "")" asp-controller="Students" asp-action="Index">Студенти</a>
+        <a class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Teachers" ? "active" : "")" asp-controller="Catalog" asp-action="Teachers">Викладачі</a>
+        <a class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Courses" ? "active" : "")" asp-controller="Catalog" asp-action="Courses">Курси</a>
+        <a class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Enrollments" ? "active" : "")" asp-controller="Catalog" asp-action="Enrollments">Записи</a>
+    </nav>
+</header>
+<main class="container">
+    @if (TempData["Notice"] is string notice) { <div class="notice" role="status">@notice</div> }
+    @RenderBody()
+</main>
+<footer class="footer"><span>UniversityManagement</span><span>ASP.NET Core MVC · SQLite</span></footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

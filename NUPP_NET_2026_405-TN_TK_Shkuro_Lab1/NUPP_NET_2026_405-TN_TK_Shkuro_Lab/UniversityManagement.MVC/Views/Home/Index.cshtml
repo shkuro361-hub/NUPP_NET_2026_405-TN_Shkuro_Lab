@@ -1,0 +1,31 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Огляд"; }
+<section class="hero">
+    <div><p class="eyebrow">Університетська система</p><h1>Огляд навчальних даних</h1><p>Керуйте студентами та переглядайте викладачів, курси й реєстрації.</p></div>
+    <a class="button primary" asp-controller="Students" asp-action="Create">+ Додати студента</a>
+</section>
+<section class="stats" aria-label="Кількість записів">
+    <a class="stat" asp-controller="Students" asp-action="Index"><span>Студенти</span><strong>@Model.Students</strong><small>Переглянути список →</small></a>
+    <a class="stat" asp-controller="Catalog" asp-action="Teachers"><span>Викладачі</span><strong>@Model.Teachers</strong><small>Переглянути список →</small></a>
+    <a class="stat" asp-controller="Catalog" asp-action="Courses"><span>Курси</span><strong>@Model.Courses</strong><small>Переглянути курси →</small></a>
+    <a class="stat" asp-controller="Catalog" asp-action="Enrollments"><span>Записи на курси</span><strong>@Model.Enrollments</strong><small>Переглянути записи →</small></a>
+</section>
+<div class="dashboard-grid">
+    <section class="panel">
+        <div class="panel-header"><h2>Студенти</h2><a class="text-link" asp-controller="Students" asp-action="Index">Усі студенти →</a></div>
+        <div class="table-scroll"><table>
+            <thead><tr><th>ПІБ / номер</th><th>Група</th><th>Бал</th></tr></thead>
+            <tbody>@foreach (var s in Model.RecentStudents) {
+                <tr><td><strong>@s.FullName</strong><small>№ @s.StudentNumber</small></td><td>@(s.Profile?.GroupName ?? "—")</td><td><span class="score">@s.AverageGrade.ToString("0.0")</span></td></tr>
+            }</tbody>
+        </table></div>
+        @if (Model.RecentStudents.Count == 0) { <p class="empty">Немає студентів.</p> }
+    </section>
+    <section class="panel">
+        <div class="panel-header"><h2>Навчальні курси</h2><a class="text-link" asp-controller="Catalog" asp-action="Courses">Усі курси →</a></div>
+        <div class="course-list">@foreach (var c in Model.CourseList) {
+            <div class="course"><span class="course-icon">@c.CourseCode</span><div><strong>@c.Title</strong><small>@c.Teacher.FullName</small></div><span class="score">@c.Credits кр.</span></div>
+        }</div>
+        @if (Model.CourseList.Count == 0) { <p class="empty">Немає курсів.</p> }
+    </section>
+</div>

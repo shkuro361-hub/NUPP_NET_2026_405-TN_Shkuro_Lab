@@ -1,0 +1,4 @@
+@model StudentForm
+@{ ViewData["Title"] = "Додати студента"; }
+<section class="hero"><div><a class="text-link" asp-action="Index">← До студентів</a><h1>Додати студента</h1><p>Новий запис буде збережено у базі даних.</p></div></section>
+<section class="panel form-panel"><form method="post" asp-action="Create"><partial name="_Form" model="Model" /></form></section>
