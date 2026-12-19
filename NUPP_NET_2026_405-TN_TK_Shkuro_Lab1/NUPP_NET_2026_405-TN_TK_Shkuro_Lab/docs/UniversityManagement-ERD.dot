@@ -1,0 +1,65 @@
+digraph UniversityManagement {
+  graph [rankdir=LR, bgcolor="white", pad=0.18, nodesep=0.48, ranksep=0.9, splines=polyline, fontname="DejaVu Sans"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=none, color="#56718C", penwidth=1.8, fontname="DejaVu Sans", fontsize=10, fontcolor="#18324B", labeldistance=1.4];
+  Members [label=<
+    <TABLE BORDER="1" COLOR="#174567" CELLSPACING="0" CELLPADDING="6">
+    <TR><TD BGCOLOR="#174567"><FONT COLOR="white"><B>UniversityMembers</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> Id : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UQ</B> DomainId : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">FullName : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">Email : TEXT</TD></TR>
+    </TABLE>>];
+  Students [label=<
+    <TABLE BORDER="1" COLOR="#174567" CELLSPACING="0" CELLPADDING="6">
+    <TR><TD BGCOLOR="#174567"><FONT COLOR="white"><B>Students</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B> Id : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UQ</B> StudentNumber : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT">Speciality : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">AverageGrade : REAL</TD></TR>
+    </TABLE>>];
+  Teachers [label=<
+    <TABLE BORDER="1" COLOR="#174567" CELLSPACING="0" CELLPADDING="6">
+    <TR><TD BGCOLOR="#174567"><FONT COLOR="white"><B>Teachers</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B> Id : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT">Department : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">AcademicTitle : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">YearsOfExperience : INTEGER</TD></TR>
+    </TABLE>>];
+  Profiles [label=<
+    <TABLE BORDER="1" COLOR="#174567" CELLSPACING="0" CELLPADDING="6">
+    <TR><TD BGCOLOR="#174567"><FONT COLOR="white"><B>StudentProfiles</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B> StudentId : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT">GroupName : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">StudyYear : INTEGER</TD></TR>
+    </TABLE>>];
+  Courses [label=<
+    <TABLE BORDER="1" COLOR="#174567" CELLSPACING="0" CELLPADDING="6">
+    <TR><TD BGCOLOR="#174567"><FONT COLOR="white"><B>Courses</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> Id : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UQ</B> DomainId : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">Title : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UQ</B> CourseCode : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">Credits : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> TeacherId : INTEGER</TD></TR>
+    </TABLE>>];
+  Enrollments [label=<
+    <TABLE BORDER="1" COLOR="#087E77" CELLSPACING="0" CELLPADDING="6">
+    <TR><TD BGCOLOR="#087E77"><FONT COLOR="white"><B>Enrollments</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> Id : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UQ</B> DomainId : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> StudentId : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> CourseId : INTEGER</TD></TR>
+    <TR><TD ALIGN="LEFT">EnrolledAt : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT">Status : TEXT</TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#087E77"><B>UQ (StudentId, CourseId)</B></FONT></TD></TR>
+    </TABLE>>];
+  {rank=same; Students; Teachers}
+  {rank=same; Profiles; Courses}
+  Members -> Students [label="  TPT  ", taillabel="1", headlabel="0..1"];
+  Members -> Teachers [label="  TPT  ", taillabel="1", headlabel="0..1"];
+  Students -> Profiles [taillabel="1", headlabel="0..1"];
+  Teachers -> Courses [taillabel="1", headlabel="0..N"];
+  Students -> Enrollments [taillabel="1", headlabel="0..N", minlen=2];
+  Courses -> Enrollments [taillabel="1", headlabel="0..N"];
+}

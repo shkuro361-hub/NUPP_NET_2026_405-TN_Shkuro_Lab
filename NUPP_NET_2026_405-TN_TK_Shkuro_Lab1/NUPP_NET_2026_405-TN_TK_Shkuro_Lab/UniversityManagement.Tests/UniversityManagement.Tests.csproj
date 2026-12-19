@@ -13,5 +13,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <ProjectReference Include="../UniversityManagement.Common/UniversityManagement.Common.csproj" />
+      <ProjectReference Include="../UniversityManagement.Infrastructure/UniversityManagement.Infrastructure.csproj" />
+    <ProjectReference Include="../UniversityManagement.Nosql/UniversityManagement.Nosql.csproj" />
   </ItemGroup>
 </Project>
