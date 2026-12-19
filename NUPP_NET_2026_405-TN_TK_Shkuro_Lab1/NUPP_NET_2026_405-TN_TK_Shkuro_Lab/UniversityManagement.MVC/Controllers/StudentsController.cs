@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using UniversityManagement.Common;
@@ -6,6 +7,7 @@ using UniversityManagement.MVC.Models;
 
 namespace UniversityManagement.MVC.Controllers;
 
+[Authorize(Roles = UniversityRoles.Staff)]
 public sealed class StudentsController(UniversityManagementContext context, ICrudServiceAsync<Student> service) : Controller
 {
     public async Task<IActionResult> Index(string? search)
@@ -20,9 +22,11 @@ public sealed class StudentsController(UniversityManagementContext context, ICru
         return View(await query.OrderBy(s => s.StudentNumber).ToListAsync());
     }
 
+    [Authorize(Roles = UniversityRoles.Administrator)]
     [HttpGet]
     public IActionResult Create() => View(new StudentForm());
 
+    [Authorize(Roles = UniversityRoles.Administrator)]
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(StudentForm form)
     {
@@ -36,6 +40,7 @@ public sealed class StudentsController(UniversityManagementContext context, ICru
         return View(form);
     }
 
+    [Authorize(Roles = UniversityRoles.Administrator)]
     [HttpGet]
     public async Task<IActionResult> Edit(Guid id)
     {
@@ -52,6 +57,7 @@ public sealed class StudentsController(UniversityManagementContext context, ICru
         catch (KeyNotFoundException) { return NotFound(); }
     }
 
+    [Authorize(Roles = UniversityRoles.Administrator)]
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(Guid id, StudentForm form)
     {
@@ -70,6 +76,7 @@ public sealed class StudentsController(UniversityManagementContext context, ICru
         return View(form);
     }
 
+    [Authorize(Roles = UniversityRoles.Administrator)]
     [HttpGet]
     public async Task<IActionResult> Delete(Guid id)
     {
@@ -77,6 +84,7 @@ public sealed class StudentsController(UniversityManagementContext context, ICru
         catch (KeyNotFoundException) { return NotFound(); }
     }
 
+    [Authorize(Roles = UniversityRoles.Administrator)]
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(Guid id)
     {

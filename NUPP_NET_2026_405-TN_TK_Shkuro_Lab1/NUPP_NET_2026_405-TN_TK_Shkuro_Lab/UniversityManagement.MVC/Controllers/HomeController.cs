@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using UniversityManagement.MVC.Models;
 
 namespace UniversityManagement.MVC.Controllers;
 
+[Authorize(Roles = UniversityRoles.Staff)]
 public sealed class HomeController(UniversityManagementContext context) : Controller
 {
     public async Task<IActionResult> Index()
@@ -17,5 +19,6 @@ public sealed class HomeController(UniversityManagementContext context) : Contro
             await context.Courses.AsNoTracking().Include(c => c.Teacher).OrderBy(c => c.CourseCode).Take(5).ToListAsync()));
     }
 
+    [AllowAnonymous]
     public IActionResult Error() => View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
 }

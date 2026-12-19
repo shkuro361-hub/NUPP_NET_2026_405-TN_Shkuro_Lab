@@ -1,0 +1,3 @@
+PASS: anonymous GET /Students -> Login
+PASS: Teacher login -> /Students (200)
+PASS: Teacher GET /Students/Create -> Access denied

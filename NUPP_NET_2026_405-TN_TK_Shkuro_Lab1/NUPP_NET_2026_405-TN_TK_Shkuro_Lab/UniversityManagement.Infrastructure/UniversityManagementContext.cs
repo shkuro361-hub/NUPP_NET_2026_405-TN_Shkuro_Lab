@@ -1,10 +1,11 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using UniversityManagement.Infrastructure.Models;
 
 namespace UniversityManagement.Infrastructure;
 
-public class UniversityManagementContext : DbContext
+public class UniversityManagementContext : IdentityDbContext<ApplicationUser>
 {
     // EF DbContext не є thread-safe; спільний шлюз серіалізує операції сервісів.
     internal SemaphoreSlim OperationGate { get; } = new(1, 1);
@@ -29,6 +30,7 @@ public class UniversityManagementContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         // TPT: похідні типи мають власні таблиці з PK/FK на базовий тип.
         modelBuilder.Entity<UniversityMemberModel>(b =>
         {

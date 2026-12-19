@@ -1,0 +1,709 @@
+{
+  "base": "http://127.0.0.1:5245",
+  "checks": [
+    {
+      "case": "anonymous public courses",
+      "method": "GET",
+      "path": "/api/courses",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "none",
+      "request": null,
+      "response": [
+        {
+          "id": "00000000-0000-4000-8000-000000000301",
+          "title": "Бази даних",
+          "courseCode": "CS-301",
+          "credits": 5,
+          "teacherId": "00000000-0000-4000-8000-000000000101",
+          "instructorName": "Ірина Коваленко"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000302",
+          "title": "Програмування .NET",
+          "courseCode": "CS-302",
+          "credits": 6,
+          "teacherId": "00000000-0000-4000-8000-000000000101",
+          "instructorName": "Ірина Коваленко"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000303",
+          "title": "Проєктування ІС",
+          "courseCode": "CS-303",
+          "credits": 4,
+          "teacherId": "00000000-0000-4000-8000-000000000102",
+          "instructorName": "Олег Мельник"
+        }
+      ]
+    },
+    {
+      "case": "anonymous public course by ID",
+      "method": "GET",
+      "path": "/api/courses/00000000-0000-4000-8000-000000000301",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "none",
+      "request": null,
+      "response": {
+        "id": "00000000-0000-4000-8000-000000000301",
+        "title": "Бази даних",
+        "courseCode": "CS-301",
+        "credits": 5,
+        "teacherId": "00000000-0000-4000-8000-000000000101",
+        "instructorName": "Ірина Коваленко"
+      }
+    },
+    {
+      "case": "no token, protected students",
+      "method": "GET",
+      "path": "/api/students",
+      "expected": 401,
+      "status": 401,
+      "passed": true,
+      "authorization": "none",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "invalid token",
+      "method": "GET",
+      "path": "/api/students",
+      "expected": 401,
+      "status": 401,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "weak password rejected",
+      "method": "POST",
+      "path": "/auth/register",
+      "expected": 400,
+      "status": 400,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "email": "student-ce5fec5e5c@example.test",
+        "password": "[REDACTED]"
+      },
+      "response": {
+        "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+        "title": "One or more validation errors occurred.",
+        "status": 400,
+        "errors": {
+          "PasswordTooShort": [
+            "Passwords must be at least 10 characters."
+          ],
+          "PasswordRequiresNonAlphanumeric": [
+            "Passwords must have at least one non alphanumeric character."
+          ],
+          "PasswordRequiresDigit": [
+            "Passwords must have at least one digit ('0'-'9')."
+          ],
+          "PasswordRequiresUpper": [
+            "Passwords must have at least one uppercase ('A'-'Z')."
+          ]
+        }
+      }
+    },
+    {
+      "case": "registration (attempt to supply role ignored)",
+      "method": "POST",
+      "path": "/auth/register",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "email": "student-ce5fec5e5c@example.test",
+        "password": "[REDACTED]",
+        "role": "Administrator"
+      },
+      "response": null
+    },
+    {
+      "case": "duplicate email rejected",
+      "method": "POST",
+      "path": "/auth/register",
+      "expected": 400,
+      "status": 400,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "email": "student-ce5fec5e5c@example.test",
+        "password": "[REDACTED]"
+      },
+      "response": {
+        "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+        "title": "One or more validation errors occurred.",
+        "status": 400,
+        "errors": {
+          "DuplicateUserName": [
+            "Username 'student-ce5fec5e5c@example.test' is already taken."
+          ],
+          "DuplicateEmail": [
+            "Email 'student-ce5fec5e5c@example.test' is already taken."
+          ]
+        }
+      }
+    },
+    {
+      "case": "wrong password rejected",
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 401,
+      "status": 401,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "email": "student-ce5fec5e5c@example.test",
+        "password": "[REDACTED]"
+      },
+      "response": {
+        "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+        "title": "Unauthorized",
+        "status": 401,
+        "detail": "Failed"
+      }
+    },
+    {
+      "case": "student login",
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "email": "student-ce5fec5e5c@example.test",
+        "password": "[REDACTED]"
+      },
+      "response": {
+        "tokenType": "Bearer",
+        "accessToken": "[REDACTED]",
+        "expiresIn": 900,
+        "refreshToken": "[REDACTED]"
+      }
+    },
+    {
+      "case": "student role after registration",
+      "method": "GET",
+      "path": "/auth/me",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": {
+        "id": "1e6d268b-7a4b-4626-9c5e-dc6650de43d3",
+        "email": "student-ce5fec5e5c@example.test",
+        "createdAtUtc": "2026-12-19T18:20:35.8330811",
+        "roles": [
+          "Student"
+        ]
+      }
+    },
+    {
+      "case": "student teacher catalog",
+      "method": "GET",
+      "path": "/api/teachers",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": [
+        {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "fullName": "Ірина Коваленко",
+          "email": "teacher1@example.com",
+          "department": "Комп'ютерні науки",
+          "academicTitle": "Доцент",
+          "yearsOfExperience": 12
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000102",
+          "fullName": "Олег Мельник",
+          "email": "teacher2@example.com",
+          "department": "Інженерія ПЗ",
+          "academicTitle": "Асистент",
+          "yearsOfExperience": 6
+        }
+      ]
+    },
+    {
+      "case": "student cannot read student grades",
+      "method": "GET",
+      "path": "/api/students",
+      "expected": 403,
+      "status": 403,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "student cannot see enrollments",
+      "method": "GET",
+      "path": "/api/enrollments",
+      "expected": 403,
+      "status": 403,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "student cannot create course",
+      "method": "POST",
+      "path": "/api/courses",
+      "expected": 403,
+      "status": 403,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {},
+      "response": null
+    },
+    {
+      "case": "refresh access token",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "refreshToken": "[REDACTED]"
+      },
+      "response": {
+        "tokenType": "Bearer",
+        "accessToken": "[REDACTED]",
+        "expiresIn": 900,
+        "refreshToken": "[REDACTED]"
+      }
+    },
+    {
+      "case": "refreshed token accepted",
+      "method": "GET",
+      "path": "/auth/me",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": {
+        "id": "1e6d268b-7a4b-4626-9c5e-dc6650de43d3",
+        "email": "student-ce5fec5e5c@example.test",
+        "createdAtUtc": "2026-12-19T18:20:35.8330811",
+        "roles": [
+          "Student"
+        ]
+      }
+    },
+    {
+      "case": "administrator login",
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "email": "admin@example.test",
+        "password": "[REDACTED]"
+      },
+      "response": {
+        "tokenType": "Bearer",
+        "accessToken": "[REDACTED]",
+        "expiresIn": 900,
+        "refreshToken": "[REDACTED]"
+      }
+    },
+    {
+      "case": "teacher login",
+      "method": "POST",
+      "path": "/auth/login",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "none",
+      "request": {
+        "email": "teacher@example.test",
+        "password": "[REDACTED]"
+      },
+      "response": {
+        "tokenType": "Bearer",
+        "accessToken": "[REDACTED]",
+        "expiresIn": 900,
+        "refreshToken": "[REDACTED]"
+      }
+    },
+    {
+      "case": "administrator role",
+      "method": "GET",
+      "path": "/auth/me",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": {
+        "id": "55660114-6312-4f05-81ce-0ded12ebbecd",
+        "email": "admin@example.test",
+        "createdAtUtc": "2026-12-19T18:20:34.0813589",
+        "roles": [
+          "Administrator"
+        ]
+      }
+    },
+    {
+      "case": "teacher role",
+      "method": "GET",
+      "path": "/auth/me",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": {
+        "id": "cb9d031d-38f3-4543-8311-e76985694cd7",
+        "email": "teacher@example.test",
+        "createdAtUtc": "2026-12-19T18:20:34.2650034",
+        "roles": [
+          "Teacher"
+        ]
+      }
+    },
+    {
+      "case": "teacher reads students",
+      "method": "GET",
+      "path": "/api/students?page=1&amount=2",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": [
+        {
+          "id": "00000000-0000-4000-8000-000000000201",
+          "fullName": "Олена Коваль",
+          "email": "student1@example.com",
+          "studentNumber": 40501,
+          "speciality": "Комп'ютерні науки",
+          "averageGrade": 95.5
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000202",
+          "fullName": "Андрій Петренко",
+          "email": "student2@example.com",
+          "studentNumber": 40502,
+          "speciality": "Комп'ютерні науки",
+          "averageGrade": 78
+        }
+      ]
+    },
+    {
+      "case": "teacher catalog",
+      "method": "GET",
+      "path": "/api/teachers",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": [
+        {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "fullName": "Ірина Коваленко",
+          "email": "teacher1@example.com",
+          "department": "Комп'ютерні науки",
+          "academicTitle": "Доцент",
+          "yearsOfExperience": 12
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000102",
+          "fullName": "Олег Мельник",
+          "email": "teacher2@example.com",
+          "department": "Інженерія ПЗ",
+          "academicTitle": "Асистент",
+          "yearsOfExperience": 6
+        }
+      ]
+    },
+    {
+      "case": "teacher cannot create student",
+      "method": "POST",
+      "path": "/api/students",
+      "expected": 403,
+      "status": 403,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "fullName": "Lab5 Test Student",
+        "email": "academic-ce5fec5e5c@example.test",
+        "studentNumber": 943472,
+        "speciality": "Computer science",
+        "averageGrade": 85
+      },
+      "response": null
+    },
+    {
+      "case": "admin creates student",
+      "method": "POST",
+      "path": "/api/students",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "fullName": "Lab5 Test Student",
+        "email": "academic-ce5fec5e5c@example.test",
+        "studentNumber": 943472,
+        "speciality": "Computer science",
+        "averageGrade": 85
+      },
+      "response": {
+        "id": "3514191b-9785-4fff-baa4-3b3536759e7c",
+        "fullName": "Lab5 Test Student",
+        "email": "academic-ce5fec5e5c@example.test",
+        "studentNumber": 943472,
+        "speciality": "Computer science",
+        "averageGrade": 85
+      }
+    },
+    {
+      "case": "admin reads created student",
+      "method": "GET",
+      "path": "/api/students/3514191b-9785-4fff-baa4-3b3536759e7c",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": {
+        "id": "3514191b-9785-4fff-baa4-3b3536759e7c",
+        "fullName": "Lab5 Test Student",
+        "email": "academic-ce5fec5e5c@example.test",
+        "studentNumber": 943472,
+        "speciality": "Computer science",
+        "averageGrade": 85
+      }
+    },
+    {
+      "case": "teacher cannot update student",
+      "method": "PUT",
+      "path": "/api/students/3514191b-9785-4fff-baa4-3b3536759e7c",
+      "expected": 403,
+      "status": 403,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "fullName": "Lab5 Test Student",
+        "email": "academic-ce5fec5e5c@example.test",
+        "studentNumber": 943472,
+        "speciality": "Computer science",
+        "averageGrade": 85
+      },
+      "response": null
+    },
+    {
+      "case": "admin updates student",
+      "method": "PUT",
+      "path": "/api/students/3514191b-9785-4fff-baa4-3b3536759e7c",
+      "expected": 204,
+      "status": 204,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "fullName": "Lab5 Test Student",
+        "email": "academic-ce5fec5e5c@example.test",
+        "studentNumber": 943472,
+        "speciality": "Computer science",
+        "averageGrade": 96
+      },
+      "response": null
+    },
+    {
+      "case": "teacher creates course",
+      "method": "POST",
+      "path": "/api/courses",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "title": "Identity demonstration",
+        "courseCode": "AUTH-ce5fec5e5c",
+        "credits": 3,
+        "teacherId": "00000000-0000-4000-8000-000000000101"
+      },
+      "response": {
+        "id": "0db3100b-e137-4578-88ec-d5ba6373a571",
+        "title": "Identity demonstration",
+        "courseCode": "AUTH-ce5fec5e5c",
+        "credits": 3,
+        "teacherId": "00000000-0000-4000-8000-000000000101",
+        "instructorName": "Ірина Коваленко"
+      }
+    },
+    {
+      "case": "teacher updates course",
+      "method": "PUT",
+      "path": "/api/courses/0db3100b-e137-4578-88ec-d5ba6373a571",
+      "expected": 204,
+      "status": 204,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "title": "Identity demonstration",
+        "courseCode": "AUTH-ce5fec5e5c",
+        "credits": 4,
+        "teacherId": "00000000-0000-4000-8000-000000000101"
+      },
+      "response": null
+    },
+    {
+      "case": "student cannot enroll via staff API",
+      "method": "POST",
+      "path": "/api/enrollments",
+      "expected": 403,
+      "status": 403,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "studentId": "3514191b-9785-4fff-baa4-3b3536759e7c",
+        "courseId": "0db3100b-e137-4578-88ec-d5ba6373a571",
+        "status": "Active"
+      },
+      "response": null
+    },
+    {
+      "case": "teacher creates enrollment",
+      "method": "POST",
+      "path": "/api/enrollments",
+      "expected": 201,
+      "status": 201,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "studentId": "3514191b-9785-4fff-baa4-3b3536759e7c",
+        "courseId": "0db3100b-e137-4578-88ec-d5ba6373a571",
+        "status": "Active"
+      },
+      "response": {
+        "id": "18287a1c-5ec4-4e4a-9bd2-7021f66f2c61",
+        "studentId": "3514191b-9785-4fff-baa4-3b3536759e7c",
+        "courseId": "0db3100b-e137-4578-88ec-d5ba6373a571",
+        "enrolledAt": "2026-12-19T18:20:36.6008559",
+        "status": "Active"
+      }
+    },
+    {
+      "case": "teacher reads enrollment",
+      "method": "GET",
+      "path": "/api/enrollments/18287a1c-5ec4-4e4a-9bd2-7021f66f2c61",
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": {
+        "id": "18287a1c-5ec4-4e4a-9bd2-7021f66f2c61",
+        "studentId": "3514191b-9785-4fff-baa4-3b3536759e7c",
+        "courseId": "0db3100b-e137-4578-88ec-d5ba6373a571",
+        "enrolledAt": "2026-12-19T18:20:36.6008559",
+        "status": "Active"
+      }
+    },
+    {
+      "case": "teacher updates enrollment",
+      "method": "PUT",
+      "path": "/api/enrollments/18287a1c-5ec4-4e4a-9bd2-7021f66f2c61",
+      "expected": 204,
+      "status": 204,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": {
+        "studentId": "3514191b-9785-4fff-baa4-3b3536759e7c",
+        "courseId": "0db3100b-e137-4578-88ec-d5ba6373a571",
+        "status": "Completed"
+      },
+      "response": null
+    },
+    {
+      "case": "teacher deletes enrollment",
+      "method": "DELETE",
+      "path": "/api/enrollments/18287a1c-5ec4-4e4a-9bd2-7021f66f2c61",
+      "expected": 204,
+      "status": 204,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "teacher deletes course",
+      "method": "DELETE",
+      "path": "/api/courses/0db3100b-e137-4578-88ec-d5ba6373a571",
+      "expected": 204,
+      "status": 204,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "admin deletes student",
+      "method": "DELETE",
+      "path": "/api/students/3514191b-9785-4fff-baa4-3b3536759e7c",
+      "expected": 204,
+      "status": 204,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "deleted student not found",
+      "method": "GET",
+      "path": "/api/students/3514191b-9785-4fff-baa4-3b3536759e7c",
+      "expected": 404,
+      "status": 404,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": {
+        "title": "Запис не знайдено",
+        "status": 404,
+        "detail": "Запис 3514191b-9785-4fff-baa4-3b3536759e7c не знайдено."
+      }
+    },
+    {
+      "case": "teacher cannot delete teachers",
+      "method": "DELETE",
+      "path": "/api/teachers/00000000-0000-4000-8000-000000000101",
+      "expected": 403,
+      "status": 403,
+      "passed": true,
+      "authorization": "Bearer [REDACTED]",
+      "request": null,
+      "response": null
+    },
+    {
+      "case": "anonymous cannot list teachers",
+      "method": "GET",
+      "path": "/api/teachers",
+      "expected": 401,
+      "status": 401,
+      "passed": true,
+      "authorization": "none",
+      "request": null,
+      "response": null
+    }
+  ],
+  "passed": 39,
+  "total": 39
+}

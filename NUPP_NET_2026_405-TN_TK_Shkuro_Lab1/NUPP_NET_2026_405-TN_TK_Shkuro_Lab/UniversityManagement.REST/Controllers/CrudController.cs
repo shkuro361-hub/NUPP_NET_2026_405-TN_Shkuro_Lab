@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using UniversityManagement.Common;
@@ -5,6 +6,7 @@ using UniversityManagement.Common;
 namespace UniversityManagement.REST.Controllers;
 
 /// <summary>Спільні асинхронні CRUD-дії та узгоджені HTTP-коди.</summary>
+[Authorize(Policy = "UniversityBearer")]
 public abstract class CrudController<TDomain, TRead, TWrite> : ControllerBase
     where TDomain : class, IEntity
     where TRead : class
@@ -20,7 +22,7 @@ public abstract class CrudController<TDomain, TRead, TWrite> : ControllerBase
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<IEnumerable<TRead>>> GetAll(
+    public virtual async Task<ActionResult<IEnumerable<TRead>>> GetAll(
         [FromQuery, Range(1, int.MaxValue)] int? page = null,
         [FromQuery, Range(1, 100)] int? amount = null)
     {
@@ -33,7 +35,7 @@ public abstract class CrudController<TDomain, TRead, TWrite> : ControllerBase
     [HttpGet("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<TRead>> Get(Guid id)
+    public virtual async Task<ActionResult<TRead>> Get(Guid id)
     {
         var element = await FindAsync(id);
         return element is null ? Missing(id) : Ok(ToDto(element));
@@ -43,7 +45,7 @@ public abstract class CrudController<TDomain, TRead, TWrite> : ControllerBase
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<TRead>> Create([FromBody] TWrite request)
+    public virtual async Task<ActionResult<TRead>> Create([FromBody] TWrite request)
     {
         var error = await ReferenceErrorAsync(request);
         if (error != null) return BadRequest(ProblemDetailsFor(400, error));
@@ -58,7 +60,7 @@ public abstract class CrudController<TDomain, TRead, TWrite> : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> Update(Guid id, [FromBody] TWrite request)
+    public virtual async Task<IActionResult> Update(Guid id, [FromBody] TWrite request)
     {
         var previous = await FindAsync(id);
         if (previous is null) return Missing(id);
@@ -75,7 +77,7 @@ public abstract class CrudController<TDomain, TRead, TWrite> : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> Delete(Guid id)
+    public virtual async Task<IActionResult> Delete(Guid id)
     {
         var element = await FindAsync(id);
         if (element is null) return Missing(id);

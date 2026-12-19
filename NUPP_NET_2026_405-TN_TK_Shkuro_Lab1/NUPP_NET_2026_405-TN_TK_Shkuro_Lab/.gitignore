@@ -13,3 +13,10 @@ test-sqlite.db
 test-nosql.db
 
 lab4-http-results.json
+
+# Identity secrets and local data must not be committed.
+.env
+.env.*
+**/keys/
+university-lab5.db
+lab5-local/

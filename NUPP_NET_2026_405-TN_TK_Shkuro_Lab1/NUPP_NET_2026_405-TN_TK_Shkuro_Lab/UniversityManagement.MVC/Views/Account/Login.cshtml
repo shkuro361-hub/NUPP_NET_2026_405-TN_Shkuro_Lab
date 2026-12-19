@@ -1,0 +1,13 @@
+@model LoginForm
+@{ ViewData["Title"] = "Вхід"; }
+<section class="panel" style="max-width:540px;margin:2rem auto;padding:2rem">
+    <h1>Вхід до університетської системи</h1>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All" class="validation"></div>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="username" /></div>
+        <div class="field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="current-password" /></div>
+        <button class="btn primary" type="submit">Увійти</button>
+    </form>
+    <p>Новий обліковий запис можна створити через REST API (POST /auth/register).</p>
+</section>
